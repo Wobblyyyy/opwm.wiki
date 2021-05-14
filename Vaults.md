@@ -1,1 +1,8 @@
-Vaults
+# What's a vault?
+A vault is a virtual vault containing tons of different secrets. Vaults are essentially analogous to bank vaults. A heavy metal door protects all the stuff inside the vault - nobody except the bank (or an exceptionally skilled robber) can get to whatever's stored inside. opwm vaults are a little bit different than bank vaults, however - these vaults are virtual and contain whatever information you'd like to store. Additionally, vaults are strongly encrypted and can not be cracked without the master password that was originally used to encrypt the vault. 
+
+# How do I use a vault?
+Vaults are pretty easy to use. After signing into your account, you can go to the multivault portal, which allows you to access multiple vaults from the same place. If you don't already have any vaults, you can create a new one. From there, vaults are pretty easy to use. Because a vault is really just an encrypted and compressed bit of information, you can put whatever you'd like to in your vault. Usernames, passwords, credit card information - you name it. 
+
+# Tech Specs 
+Vaults are JavaScript objects that correspond to a GUI presented to the user. The contents of this object are irrelevant, but there are some common keys and values that are used in rendering the vault. These objects are parsed as strings, compressed using LZW compression, encoded to UTF-8 text, and then encrypted using AES-256 encryption. Decryption is accomplished by doing exactly the opposite - decrypt the vault, decompress the vault's information, and then parse the decrypted string as a JavaScript object.
